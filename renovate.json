@@ -6,6 +6,7 @@
   ],
   "rebaseWhen": "automerging",
   "automerge": false,
+  "prCreation": "immediate",
   "customManagers": [
     {
       "customType": "regex",
@@ -16,5 +17,17 @@
       ]
     }
   ],
-  "prCreation": "immediate"
+  "packageRules": [
+    {
+      "matchDatasources": ["docker"],
+      "matchPackageNames": ["ghcr.io/sagernet/sing-box"],
+      "versioning": "semver"
+    },
+    {
+      "matchDatasources": ["docker"],
+      "matchPackageNames": ["ghcr.io/sagernet/sing-box"],
+      "matchCurrentVersion": "/-(alpha|beta|rc)/",
+      "description": "Keep tracking pre-releases and formal release once currently on a pre-release"
+    }
+  ]
 }
