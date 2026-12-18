@@ -1,0 +1,13 @@
+services:
+  mihomo:
+    image: docker.io/metacubex/mihomo:v1.19.35
+    container_name: ${CONTAINER_NAME}
+    restart: always
+    network_mode: host
+    volumes:
+      - ./data:/root/.config/mihomo
+    labels:
+      createdBy: "Apps"
+networks:
+  1panel-network:
+    external: true
