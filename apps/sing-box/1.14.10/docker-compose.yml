@@ -1,6 +1,6 @@
 services:
   sing-box:
-    image: ghcr.io/sagernet/sing-box:v1.14.10
+    image: ghcr.io/sagernet/sing-box:v1.14.11
     container_name: sing-box
     restart: always
     network_mode: host
